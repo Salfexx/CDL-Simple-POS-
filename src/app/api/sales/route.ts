@@ -1,13 +1,12 @@
 import { NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
+import { getSql } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
-
-const sql = neon(process.env.DATABASE_URL!);
 
 // GET sales history
 export async function GET(req: Request) {
   try {
+    const sql = getSql();
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search') || '';
 
@@ -58,6 +57,7 @@ export async function GET(req: Request) {
 // POST create a new sale (auto-decrements stock)
 export async function POST(req: Request) {
   try {
+    const sql = getSql();
     const body = await req.json();
     const { items, paymentMethod, receivedAmount, notes } = body;
 

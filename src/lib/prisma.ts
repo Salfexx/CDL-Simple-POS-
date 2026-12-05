@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import { Pool, neonConfig } from '@neondatabase/serverless';
 import { PrismaNeon } from '@prisma/adapter-neon';
 import ws from 'ws';
+import { getDatabaseUrl } from './db';
 
 neonConfig.webSocketConstructor = ws;
 
@@ -10,7 +11,7 @@ declare global {
   var prisma: PrismaClient | undefined;
 }
 
-const connectionString = process.env.DATABASE_URL || '';
+const connectionString = getDatabaseUrl();
 
 // PrismaNeon accepts connection string or Pool
 const pool = new Pool({ connectionString });

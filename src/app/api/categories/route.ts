@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
+import { getSql } from '@/lib/db';
 
-const sql = neon(process.env.DATABASE_URL!);
+export const dynamic = 'force-dynamic';
 
 // GET all categories
 export async function GET() {
   try {
+    const sql = getSql();
     const categories = await sql`
       SELECT c.*, COUNT(p.id) as "productCount"
       FROM "Category" c
@@ -22,6 +23,7 @@ export async function GET() {
 // POST create category
 export async function POST(req: Request) {
   try {
+    const sql = getSql();
     const { name, description } = await req.json();
     if (!name) {
       return NextResponse.json({ error: 'Category name is required' }, { status: 400 });
@@ -43,6 +45,7 @@ export async function POST(req: Request) {
 // DELETE category
 export async function DELETE(req: Request) {
   try {
+    const sql = getSql();
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });

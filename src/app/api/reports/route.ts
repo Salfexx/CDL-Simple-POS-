@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
+import { getSql } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
-const sql = neon(process.env.DATABASE_URL!);
-
 export async function GET() {
   try {
+    const sql = getSql();
     // 1. Total revenue today
     const todaySales = await sql`
       SELECT COALESCE(SUM("totalAmount"), 0) as total, COUNT(*) as count

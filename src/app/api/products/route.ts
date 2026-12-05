@@ -1,13 +1,12 @@
 import { NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
+import { getSql } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
-
-const sql = neon(process.env.DATABASE_URL!);
 
 // GET products with search, category filtering, and pagination
 export async function GET(req: Request) {
   try {
+    const sql = getSql();
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search') || '';
     const categoryId = searchParams.get('categoryId') || '';
@@ -59,6 +58,7 @@ export async function GET(req: Request) {
 // POST create product
 export async function POST(req: Request) {
   try {
+    const sql = getSql();
     const body = await req.json();
     const { name, barcode, price, cost, stock, minStock, categoryId, imageUrl } = body;
 
@@ -83,6 +83,7 @@ export async function POST(req: Request) {
 // PUT update product
 export async function PUT(req: Request) {
   try {
+    const sql = getSql();
     const body = await req.json();
     const { id, name, barcode, price, cost, stock, minStock, categoryId } = body;
 
@@ -108,6 +109,7 @@ export async function PUT(req: Request) {
 // DELETE product
 export async function DELETE(req: Request) {
   try {
+    const sql = getSql();
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 

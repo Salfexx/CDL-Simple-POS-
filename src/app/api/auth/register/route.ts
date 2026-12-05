@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
 import bcrypt from 'bcryptjs';
+import { getSql } from '@/lib/db';
 
-const sql = neon(process.env.DATABASE_URL!);
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
   try {
+    const sql = getSql();
     const { name, email, password } = await req.json();
 
     if (!name || !email || !password) {

@@ -1,13 +1,15 @@
 import { NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { getSql } from '@/lib/db';
 
-const sql = neon(process.env.DATABASE_URL!);
+export const dynamic = 'force-dynamic';
+
 const JWT_SECRET = process.env.JWT_SECRET || 'cdl-pos-secret-2026';
 
 export async function POST(req: Request) {
   try {
+    const sql = getSql();
     const { email, password } = await req.json();
 
     if (!email || !password) {
